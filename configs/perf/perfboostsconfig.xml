@@ -566,7 +566,6 @@
 
         <!-- CPUBOOST_MIN_FREQ BIG CORE resource opcode, value -->
         <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value -->
-        <!-- CPUBOOST_MIN_FREQ PRIME CORE resource opcode, value -->
         <!-- SCHEDBOOST resource opcode, value-->
         <!-- DDR_BW_MIN_FREQ_V2 resource opcode, value-->
         <!-- DDR_LAT_MINFREQ_GOLD  resource opcode, value -->
