@@ -103,8 +103,9 @@ constexpr int64_t kWakeContinueDelayMs = 80;
 constexpr size_t kLockoutFailures = 5;
 constexpr int64_t kLockoutWindowMs = 60000;
 constexpr int64_t kLockoutMs = 30000;
-// Only used when the display driver does not deliver power events.
-constexpr int kFallbackScreenPollMs = 1000;
+// Used until the display driver delivers its first power event; if it never
+// does (this kernel), the screen state comes from the backlight.
+constexpr int kFallbackScreenPollMs = 200;
 
 int64_t nowMs() {
     return std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -182,6 +183,7 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
             updateFodScanLocked();
         }
 
+        startFallbackScreenPoll();
         rawThread_ = std::thread([this]() { fodPressMonitorThread(); });
         dispThread_ = std::thread([this]() { displayEventMonitorThread(); });
         LOG(INFO) << "UDFPS handler initialized";
@@ -814,6 +816,7 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
             while (isRunning.load()) {
                 struct pollfd pfd = {.fd = stop_fd_.get(), .events = POLLIN, .revents = 0};
                 if (poll(&pfd, 1, kFallbackScreenPollMs) != 0) break;
+                if (mPowerState.load() >= 0) break;  // real power events work
                 bool on = isScreenOn(screenState());
                 if (on != lastOn) {
                     lastOn = on;
