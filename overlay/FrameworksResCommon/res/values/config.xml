@@ -334,4 +334,9 @@
 
     <!-- Whether to enable app launch blur -->
     <bool name="config_enableAppLaunchBlur">false</bool>
+
+    <!-- Safe and fast SQLite database configuration (prevents data corruption on crash) -->
+    <string name="db_default_journal_mode" translatable="false">WAL</string>
+    <string name="db_default_sync_mode" translatable="false">NORMAL</string>
+    <string name="db_wal_sync_mode" translatable="false">NORMAL</string>
 </resources>
