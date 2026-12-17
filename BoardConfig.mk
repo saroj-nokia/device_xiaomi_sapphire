@@ -101,52 +101,43 @@ $(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_sapphire)
 # Kernel
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sapphire
 TARGET_KERNEL_CONFIG := vendor/sapphire_defconfig
-TARGET_KERNEL_CLANG_VERSION := r547379
+TARGET_KERNEL_CLANG_VERSION := r574158
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    BOARD_PLATFORM=bengal \
-    KCFLAGS="-D__ANDROID_COMMON_KERNEL__ -Wno-error=strict-prototypes -Wno-error=implicit-int -Wno-error=enum-conversion -Wno-error=shift-count-overflow -Wno-error=constant-conversion"
+    LLVM=1 \
+    LLVM_IAS=1 \
+    LOCALVERSION=
 
 # Kernel - DTB/DTBO (merged with libufdt, see dtbs.mk)
 BOARD_USES_DT := true
 BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/dtbs.mk
 BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/dtbs.mk
 
-# Kernel - external modules
+# Kernel - external modules, built in this order (see build/module.mk in
+# kernel/xiaomi/sapphire-modules); build/finalize keeps one copy of each
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sapphire-modules
 TARGET_KERNEL_EXT_MODULES := \
-    qcom/opensource/mmrm-driver \
+    qcom/opensource/soc \
+    qcom/opensource/tapas-extra \
+    qcom/opensource/adsprpc \
+    qcom/opensource/touch-drivers \
     qcom/opensource/securemsm-kernel \
-    qcom/opensource/video-driver \
-    qcom/opensource/graphics-kernel \
-    xiaomi/opensource/miev \
-    qcom/opensource/display-drivers \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/dataipa/drivers/platform/msm \
     qcom/opensource/datarmnet/core \
     qcom/opensource/datarmnet-ext/wlan \
+    qcom/opensource/mmrm-driver \
+    qcom/opensource/display-drivers \
+    qcom/opensource/graphics-kernel \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/video-driver \
+    qcom/opensource/audio-kernel \
     qcom/opensource/wlan/platform \
     qcom/opensource/bt-kernel \
     qcom/opensource/wlan/qcacld-3.0 \
-    xiaomi/opensource/battery_auth \
-    xiaomi/opensource/binder_prio \
-    xiaomi/opensource/bootinfo \
-    xiaomi/opensource/bq25960 \
-    xiaomi/opensource/cp_qc30 \
-    xiaomi/opensource/lct_tp \
-    xiaomi/opensource/xiaomi_touch \
-    xiaomi/opensource/focaltech \
-    xiaomi/opensource/mi_memory \
-    xiaomi/opensource/mi_wmark \
-    xiaomi/opensource/millet \
-    xiaomi/opensource/nxp-nci \
-    xiaomi/opensource/pd_policy_manager \
-    xiaomi/opensource/perf_helper \
-    xiaomi/opensource/sc8541 \
-    xiaomi/opensource/st21nfc \
-    xiaomi/opensource/swinfo \
-    xiaomi/opensource/xiaomi_fp \
-    xiaomi/opensource/xm_smart_chg
+    xiaomi/opensource/sapphire-extra \
+    xiaomi/opensource/sapphire-auth \
+    xiaomi/opensource/sapphire-camera \
+    xiaomi/opensource/sapphire-audio \
+    xiaomi/opensource/sapphire-ipa \
+    build/finalize
 
 # The qcacld-3.0 module is named qca_cld3_wlan.ko like on stock
 TARGET_MODULE_ALIASES := wlan.ko:qca_cld3_wlan.ko
@@ -191,7 +182,7 @@ BOARD_KERNEL_CMDLINE := \
 TARGET_KERNEL_ARCH := arm64
 INLINE_KERNEL_BUILDING := true
 TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_VERSION := 5.15
+TARGET_KERNEL_VERSION := 6.18
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
