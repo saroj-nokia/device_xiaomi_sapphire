@@ -198,9 +198,7 @@ msm-mmrm.ko
 qseecom_dlkm.ko
 hdcp_qseecom_dlkm.ko
 smcinvoke_dlkm.ko
-xiaomi_touch.ko
 xiaomi_touch_game.ko
-focaltech_fts_i2c.ko
 goodix_ts.ko
 nt36xxx-i2c.ko
 synaptics_tcm_ts.ko
