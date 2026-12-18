@@ -105,6 +105,8 @@ TARGET_KERNEL_CLANG_VERSION := r574158
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     LLVM=1 \
     LLVM_IAS=1 \
+    HOSTCC=gcc \
+    HOSTCXX=g++ \
     LOCALVERSION=
 
 # Kernel - DTB/DTBO (merged with libufdt, see dtbs.mk)
