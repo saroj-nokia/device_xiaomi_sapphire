@@ -418,4 +418,5 @@
         </interface>
         <fqname>@1.0::ITouchFeature/default</fqname>
     </hal>
+    <kernel target-level="202604"/>
 </manifest>
